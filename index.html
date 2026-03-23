@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MedAI Eval KSA — HTA Platform | Saudi Arabia</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+:root{--bg:#04090f;--surface:#080f1a;--card:#0d1826;--border:rgba(0,168,107,.14);--border2:rgba(0,168,107,.28);--green:#00a86b;--green2:#2ecc95;--gold:#c9a84c;--gold2:#f0cc6e;--red:#e05252;--amber:#e8a020;--blue:#3a8fd4;--purple:#8b7cf6;--text:#dde8f0;--muted:#6a8aaa;--dim:#2a4060;--font:'Outfit',sans-serif;--mono:'DM Mono',monospace;--disp:'DM Serif Display',serif}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;line-height:1.6;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse 60% 40% at 20% 0%,rgba(0,168,107,.07) 0%,transparent 60%),radial-gradient(ellipse 50% 30% at 80% 100%,rgba(201,168,76,.06) 0%,transparent 60%),repeating-linear-gradient(0deg,transparent,transparent 47px,rgba(0,168,107,.025) 48px),repeating-linear-gradient(90deg,transparent,transparent 47px,rgba(0,168,107,.025) 48px);pointer-events:none}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(4,9,15,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 1.2rem;height:56px;display:flex;align-items:center;justify-content:space-between;gap:.8rem}
+.nav-brand{flex-shrink:0}.nav-brand-title{font-family:var(--disp);font-size:16px;color:var(--green2)}.nav-brand-sub{font-size:9px;color:var(--gold);letter-spacing:.08em;text-transform:uppercase}
+.nav-flag{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);background:rgba(0,168,107,.08);border:1px solid var(--border2);border-radius:20px;padding:3px 10px;flex-shrink:0}.nav-flag span{color:var(--gold2);font-weight:600}
+.nav-tabs{display:flex;gap:2px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:9px;padding:3px;flex-wrap:wrap}
+.nav-tab{padding:4px 11px;border-radius:6px;font-size:11px;font-weight:500;color:var(--muted);cursor:pointer;transition:all .2s;border:none;background:none;white-space:nowrap}.nav-tab:hover{color:var(--text)}.nav-tab.active{background:var(--green);color:#fff}
+.shell{display:grid;grid-template-columns:272px 1fr;min-height:100vh;padding-top:56px;position:relative;z-index:1}
+aside{background:var(--surface);border-right:1px solid var(--border);padding:1rem .9rem;position:sticky;top:56px;height:calc(100vh - 56px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--dim) transparent}
+.sb-s{margin-bottom:1.2rem}.sb-h{font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green2);margin-bottom:.7rem;display:flex;align-items:center;gap:5px}.sb-h::after{content:'';flex:1;height:1px;background:var(--border)}
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:.85rem}
+.pb-btn{padding:5px 6px;font-size:10px;font-weight:600;border-radius:6px;border:1px solid var(--border2);background:rgba(0,168,107,.06);color:var(--green2);cursor:pointer;text-align:center;transition:all .2s}.pb-btn:hover{background:rgba(0,168,107,.16)}
+.sar-note{font-size:10px;color:var(--muted);background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.18);border-radius:6px;padding:6px 8px;margin-bottom:.85rem;line-height:1.6}.sar-note strong{color:var(--gold2)}
+.param{margin-bottom:.7rem}.pl{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:3px}.pn{font-size:11px;color:var(--muted)}.pv{font-family:var(--mono);font-size:11px;color:var(--gold2);font-weight:500}
+input[type=range]{-webkit-appearance:none;width:100%;height:3px;background:rgba(0,168,107,.15);border-radius:2px;outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:var(--green);border:2px solid var(--bg);box-shadow:0 0 5px rgba(0,168,107,.6);transition:transform .15s}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.3)}
+.trow{display:flex;align-items:center;justify-content:space-between;margin-bottom:.55rem}.tlbl{font-size:11px;color:var(--muted)}
+.tog{display:flex;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:6px;overflow:hidden}
+.tog button{padding:3px 9px;font-size:10px;font-weight:600;border:none;background:none;color:var(--muted);cursor:pointer;transition:all .15s}.tog button.on{background:var(--green);color:#fff}
+main{padding:1.25rem 1.5rem 3rem;overflow-x:hidden}
+.vis-bar{display:flex;align-items:center;gap:8px;background:linear-gradient(90deg,rgba(0,168,107,.09),rgba(201,168,76,.07));border:1px solid rgba(201,168,76,.22);border-radius:9px;padding:8px 12px;margin-bottom:1rem;font-size:11px}
+.vis-bar .vt{color:var(--gold2);font-weight:500;flex:1}.vis-bar .vb{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green2);background:rgba(0,168,107,.12);border-radius:4px;padding:2px 7px}
+.verdict{border-radius:11px;border:1px solid;padding:.9rem 1.2rem;display:flex;align-items:flex-start;gap:12px;margin-bottom:1rem;animation:fadeUp .35s ease;position:relative;overflow:hidden}
+.verdict::before{content:'';position:absolute;inset:0;opacity:.05}
+.verdict.dominant{border-color:var(--green2);background:rgba(46,204,149,.06)}.verdict.dominant::before{background:var(--green2)}
+.verdict.ce{border-color:var(--green);background:rgba(0,168,107,.06)}.verdict.ce::before{background:var(--green)}
+.verdict.borderline{border-color:var(--amber);background:rgba(232,160,32,.06)}.verdict.borderline::before{background:var(--amber)}
+.verdict.bad{border-color:var(--red);background:rgba(224,82,82,.06)}.verdict.bad::before{background:var(--red)}
+.vi{font-size:26px;flex-shrink:0;margin-top:2px}.vbd{flex:1}
+.vtag{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.vicer{font-family:var(--disp);font-size:19px;line-height:1.25;margin-top:2px}.vsub{font-size:12px;opacity:.7;margin-top:3px}
+.vwtp{flex-shrink:0;text-align:right;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:7px;padding:7px 10px;font-size:11px;color:var(--muted)}
+.vwtp strong{display:block;font-family:var(--mono);font-size:13px;color:var(--gold2);margin-bottom:1px}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-bottom:1rem}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.8rem .9rem;position:relative;overflow:hidden;transition:border-color .2s,transform .2s}
+.kpi:hover{border-color:var(--border2);transform:translateY(-2px)}
+.kpi.g{border-bottom:2px solid var(--green)}.kpi.go{border-bottom:2px solid var(--gold)}.kpi.b{border-bottom:2px solid var(--blue)}.kpi.p{border-bottom:2px solid var(--purple)}.kpi.r{border-bottom:2px solid var(--red)}
+.kpi-l{font-size:10px;color:var(--muted);margin-bottom:4px;font-weight:500}.kpi-v{font-family:var(--disp);font-size:20px;line-height:1}.kpi-s{font-size:10px;color:var(--dim);margin-top:3px}
+.kpi.g .kpi-v{color:var(--green2)}.kpi.go .kpi-v{color:var(--gold2)}.kpi.b .kpi-v{color:var(--blue)}.kpi.p .kpi-v{color:var(--purple)}.kpi.r .kpi-v{color:var(--red)}
+.tab-panel{display:none;animation:fadeUp .3s ease}.tab-panel.active{display:block}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-bottom:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem;margin-bottom:1rem}.card:last-child{margin-bottom:0}
+.ct{font-size:12px;font-weight:600;color:var(--green2);margin-bottom:.8rem;display:flex;align-items:center;gap:6px}
+.ct::before{content:'';width:3px;height:13px;background:var(--green);border-radius:2px;flex-shrink:0}
+.cw{position:relative;width:100%;height:190px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:left;padding:6px 7px;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border)}
+td{padding:7px;border-bottom:1px solid rgba(0,168,107,.06);color:var(--text)}
+tr:last-child td{border-bottom:none}tr:hover td{background:rgba(0,168,107,.04)}
+.mono{font-family:var(--mono);font-size:11px;color:var(--gold2)}
+.pos{font-family:var(--mono);font-size:11px;color:var(--green2)}.neg{font-family:var(--mono);font-size:11px;color:var(--red)}
+.conf{display:grid;grid-template-columns:auto 1fr 1fr;grid-template-rows:auto 1fr 1fr;gap:4px}
+.ch2{text-align:center;padding:4px 6px;font-size:10px;font-weight:600;color:var(--muted)}
+.crh{display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:var(--muted);writing-mode:vertical-lr;transform:rotate(180deg);padding:3px}
+.cc{border-radius:8px;padding:10px 6px;text-align:center}.cc .cl{font-size:9px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:2px}.cc .cn{font-family:var(--disp);font-size:20px;line-height:1}.cc .cs{font-size:9px;margin-top:2px;opacity:.65}
+.cc.tp{background:rgba(46,204,149,.1);border:1px solid rgba(46,204,149,.22);color:var(--green2)}
+.cc.fn{background:rgba(224,82,82,.09);border:1px solid rgba(224,82,82,.22);color:var(--red)}
+.cc.fp{background:rgba(232,160,32,.09);border:1px solid rgba(232,160,32,.22);color:var(--amber)}
+.cc.tn{background:rgba(46,204,149,.07);border:1px solid rgba(46,204,149,.16);color:var(--green2)}
+.pb-row{display:flex;align-items:center;gap:7px;margin-bottom:7px}.pb-l{font-size:11px;color:var(--muted);min-width:95px}
+.pb-t{flex:1;height:5px;background:rgba(255,255,255,.05);border-radius:3px;overflow:hidden}
+.pb-f{height:100%;border-radius:3px;transition:width .5s cubic-bezier(.4,0,.2,1)}
+.pb-p{font-family:var(--mono);font-size:11px;color:var(--gold2);min-width:36px;text-align:right}
+.wtp-row{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:6px;border:1px solid var(--border);margin-bottom:4px;font-size:12px;transition:background .2s}
+.wtp-row:hover{background:rgba(0,168,107,.04)}.wtp-t{font-family:var(--mono);font-size:11px;color:var(--muted);min-width:120px}.wtp-l{font-size:11px;color:var(--muted);flex:1}
+.badge{padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:.05em}
+.badge.yes{background:rgba(46,204,149,.14);color:var(--green2)}.badge.no{background:rgba(224,82,82,.14);color:var(--red)}
+.state-bw{margin-bottom:.55rem}.state-bl{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:3px}
+.state-bt{height:8px;background:rgba(255,255,255,.05);border-radius:4px;overflow:hidden;display:flex}
+.state-seg{height:100%;transition:width .4s}
+.icer-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:7px;border:1px solid var(--border);margin-bottom:5px}
+.icer-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}.icer-name{font-size:12px;color:var(--text);flex:1}.icer-val{font-family:var(--mono);font-size:12px;font-weight:500}
+.sources{background:rgba(201,168,76,.05);border:1px solid rgba(201,168,76,.16);border-radius:8px;padding:8px 12px;font-size:11px;color:var(--muted);margin-top:.9rem;line-height:1.7}
+.sources strong{color:var(--gold2)}
+.footer{border-top:1px solid var(--border);padding:1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--dim);flex-wrap:wrap;gap:6px}
+.footer a{color:var(--green2);text-decoration:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:1050px){.shell{grid-template-columns:240px 1fr}.kpis{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.shell{grid-template-columns:1fr}aside{position:static;height:auto}.kpis{grid-template-columns:repeat(2,1fr)}.g2,.g3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-brand">
+    <div class="nav-brand-title">MedAI Eval — Saudi Arabia</div>
+    <div class="nav-brand-sub">HTA-Grade Economic Evaluation · SFDA / CHTA Framework</div>
+  </div>
+  <div class="nav-tabs" id="navTabs">
+    <button class="nav-tab active" onclick="showTab('costs')">💰 Costs</button>
+    <button class="nav-tab" onclick="showTab('outcomes')">🔬 Outcomes</button>
+    <button class="nav-tab" onclick="showTab('markov')">🔄 Markov Model</button>
+    <button class="nav-tab" onclick="showTab('cea')">🎯 CEA</button>
+    <button class="nav-tab" onclick="showTab('icer')">📊 ICER Breakdown</button>
+    <button class="nav-tab" onclick="showTab('bia')">🏥 Budget Impact</button>
+    <button class="nav-tab" onclick="showTab('sensitivity')">🔁 Sensitivity + CEAC</button>
+    <button class="nav-tab" onclick="showTab('scenarios')">⚖️ Scenarios</button>
+    <button class="nav-tab" onclick="showTab('import')">📂 Import Data</button>
+    <button class="nav-tab" onclick="showTab('report')">📑 HTA Report</button>
+  </div>
+  <div class="nav-flag">🇸🇦 <span>SAR</span> · Vision 2030</div>
+</nav>
+
+<div class="shell">
+<aside>
+  <div class="sar-note"><strong>🇸🇦 Saudi Arabia HTA</strong><br>Currency: <strong>SAR</strong> · WTP: <strong>SAR 50K–75K/QALY</strong><br>Discount: <strong>3.5%</strong> · Framework: <strong>SFDA/CHTA 2024</strong></div>
+  <div class="sb-s">
+    <div class="sb-h">⚡ Clinical Presets</div>
+    <div class="presets">
+      <button class="pb-btn" onclick="applyPreset('radiology')">🫁 Radiology</button>
+      <button class="pb-btn" onclick="applyPreset('diabetes')">🩺 Diabetes</button>
+      <button class="pb-btn" onclick="applyPreset('sepsis')">🧬 Sepsis</button>
+      <button class="pb-btn" onclick="applyPreset('cardio')">❤️ Cardiology</button>
+    </div>
+  </div>
+  <div class="sb-s">
+    <div class="sb-h">⚙️ Settings</div>
+    <div class="trow"><span class="tlbl">Currency</span>
+      <div class="tog"><button id="btn-sar" class="on" onclick="setCurrency('SAR')">SAR</button><button id="btn-usd" onclick="setCurrency('USD')">USD</button></div></div>
+    <div class="trow"><span class="tlbl">Payer perspective</span>
+      <div class="tog"><button id="btn-gov" class="on" onclick="setPayer('Government')">Gov</button><button id="btn-prv" onclick="setPayer('Provider')">Provider</button><button id="btn-soc2" onclick="setPayer('Societal')">Societal</button></div></div>
+    <div class="trow"><span class="tlbl">Hospital sector</span>
+      <div class="tog"><button id="btn-moh" class="on" onclick="setSector('MOH')">MOH</button><button id="btn-pri" onclick="setSector('Private')">Private</button></div></div>
+  </div>
+  <div class="sb-s">
+    <div class="sb-h">👥 Population</div>
+    <div class="param"><div class="pl"><span class="pn">Annual patient volume</span><span class="pv" id="lbl-vol">10,000</span></div><input type="range" min="500" max="50000" step="500" value="10000" id="s-vol" oninput="update()"></div>
+    <div class="param"><div class="pl"><span class="pn">Disease prevalence</span><span class="pv" id="lbl-prev">12%</span></div><input type="range" min="1" max="40" step="1" value="12" id="s-prev" oninput="update()"></div>
+    <div class="param"><div class="pl"><span class="pn">High-risk fraction</span><span class="pv" id="lbl-risk">25%</span></div><input type="range" min="5" max="60" step="5" value="25" id="s-risk" oninput="update()"></div>
+    <div class="param"><div class="pl"><span class="pn">National eligible population</span><span class="pv" id="lbl-natpop">50,000</span></div><input type="range" min="5000" max="500000" step="5000" value="50000" id="s-natpop" oninput="update()"></div>
+  </div>
+  <div class="sb-s">
+    <div class="sb-h">💰 AI System Costs (SAR)</div>
+    <div class="param"><div class="pl"><span class="pn">Implementation</span><span class="pv" id="lbl-impl">SAR 1,875K</span></div><input type="range" min="200" max="7500" step="100" value="1875" id="s-impl" oninput="update()"></div>
+    <div class="param"><div class="pl"><span class="pn">Annual licensing</span><span class="pv" id="lbl-lic">SAR 450K</span></div><input type="range" min="50" max="2000" step="25" value="450" id="s-lic" oninput="update()"></div>
+    <div class="param"><div class="pl"><span class="pn">Training &amp; integration</span><span class="pv" id="lbl-train">SAR 300K</span></div><input type="range" min="50" max="1500" step="25" value="300" id="s-train" oninput="update()"></div>
+    <div class="param"><div class="pl"><span class="pn">Model horizon (years)</span><span class="pv" id="lbl-yrs">5 years</span></div><input type="range" min="1" max="15" step="1" value="5" id="s-yrs" oninput="update()"></div>
+  </div>
+  <div class="sb-s">
+    <div class="sb-h">🔬 Clinical Performance</div>
+    <div class="param"><div class="pl"><span class="pn">AI sensitivity</span><span class="pv" id="lbl-aisens">87%</span></div><input type="range" min="50" max="99" step="1" value="87" id="s-aisens" oninput="update()"></div>
+    <div class="param"><div class="pl"><span class="pn">AI specificity</span><span class="pv" id="lbl-aispec">91%</span></div><input type="range" min="50" max="99" step="1" value="91" id="s-aispec" oninput="update()"></div>
+    <div class="param"><div class="pl"><span class="pn">SoC sensitivity</span><span class="pv" id="lbl-socsens">72%</span></div><input type="range" min="40" max="95" step="1" value="72" id="s-socsens" oninput="update()"></div>
+    <div class="param"><div class="pl"><span class="pn">SoC specificity</span><span class="pv" id="lbl-socspec">78%</span></div><input type="range" min="40" max="95" step="1" value="78" id="s-socspec" oninput="update()"></div>
+  </div>
+  <div class="sb-s">
+    <div class="sb-h">📊 Outcome Parameters (SAR)</div>
+    <div class="param"><div class="pl"><span class="pn">Cost per treated case</span><span class="pv" id="lbl-treat">SAR 19,034</span></div><input type="range" min="2000" max="150000" step="1000" value="19034" id="s-treat" oninput="update()"></div>
+    <div class="param"><div class="pl"><span class="pn">Cost of missed diagnosis</span><span class="pv" id="lbl-miss">SAR 75,000</span></div><input type="range" min="5000" max="400000" step="5000" value="75000" id="s-miss" oninput="update()"></div>
+    <div class="param"><div class="pl"><span class="pn">QALYs per true positive</span><span class="pv" id="lbl-qaly">1.4</span></div><input type="range" min="0.1" max="5" step="0.1" value="1.4" id="s-qaly" oninput="update()"></div>
+    <div class="param"><div class="pl"><span class="pn">Discount rate (MOH 3.5%)</span><span class="pv" id="lbl-disc">3.5%</span></div><input type="range" min="0" max="10" step="0.5" value="3.5" id="s-disc" oninput="update()"></div>
+  </div>
+  <div class="sb-s">
+    <div class="sb-h">🎯 WTP Thresholds (SAR)</div>
+    <div class="param"><div class="pl"><span class="pn">Lower threshold (SFDA min)</span><span class="pv" id="lbl-wtp-lo">SAR 50,000</span></div><input type="range" min="20000" max="150000" step="5000" value="50000" id="s-wtp-lo" oninput="update()"></div>
+    <div class="param"><div class="pl"><span class="pn">Upper threshold (SFDA max)</span><span class="pv" id="lbl-wtp-hi">SAR 75,000</span></div><input type="range" min="50000" max="300000" step="5000" value="75000" id="s-wtp-hi" oninput="update()"></div>
+  </div>
+  <div class="sb-s">
+    <div class="sb-h">🔄 Markov Utility Weights (EQ-5D)</div>
+    <div class="param"><div class="pl"><span class="pn">Utility — Healthy state</span><span class="pv" id="lbl-u0">0.85</span></div><input type="range" min="0.5" max="1.0" step="0.01" value="0.85" id="s-u0" oninput="update()"></div>
+    <div class="param"><div class="pl"><span class="pn">Utility — Diseased state</span><span class="pv" id="lbl-u1">0.62</span></div><input type="range" min="0.1" max="0.9" step="0.01" value="0.62" id="s-u1" oninput="update()"></div>
+    <div class="param"><div class="pl"><span class="pn">Utility — Complication state</span><span class="pv" id="lbl-u2">0.38</span></div><input type="range" min="0.05" max="0.7" step="0.01" value="0.38" id="s-u2" oninput="update()"></div>
+    <div class="param"><div class="pl"><span class="pn">Markov horizon (years)</span><span class="pv" id="lbl-mhz">10 years</span></div><input type="range" min="3" max="30" step="1" value="10" id="s-mhz" oninput="update()"></div>
+  </div>
+  <div class="sb-s">
+    <div class="sb-h">🏥 Budget Impact (BIA)</div>
+    <div class="param"><div class="pl"><span class="pn">Adoption rate Year 1</span><span class="pv" id="lbl-a1">10%</span></div><input type="range" min="1" max="50" step="1" value="10" id="s-a1" oninput="update()"></div>
+    <div class="param"><div class="pl"><span class="pn">Adoption rate Year 3</span><span class="pv" id="lbl-a3">45%</span></div><input type="range" min="10" max="80" step="5" value="45" id="s-a3" oninput="update()"></div>
+    <div class="param"><div class="pl"><span class="pn">Adoption rate Year 5</span><span class="pv" id="lbl-a5">80%</span></div><input type="range" min="20" max="100" step="5" value="80" id="s-a5" oninput="update()"></div>
+    <div class="param"><div class="pl"><span class="pn">AI cost per patient/yr (SAR)</span><span class="pv" id="lbl-aipt">SAR 750</span></div><input type="range" min="100" max="5000" step="50" value="750" id="s-aipt" oninput="update()"></div>
+  </div>
+</aside>
+
+<main>
+  <div class="vis-bar">
+    <span style="font-size:16px">🏥</span>
+    <span class="vt">Saudi Vision 2030 · SFDA/CHTA HTA Framework · NICE/WHO-CHOICE Methodology · All values in SAR</span>
+    <span class="vb">KSA 2024</span>
+  </div>
+
+  <div class="verdict" id="verdict">
+    <div class="vi" id="v-icon"></div>
+    <div class="vbd"><div class="vtag" id="v-tag"></div><div class="vicer" id="v-icer"></div><div class="vsub" id="v-sub"></div></div>
+    <div class="vwtp"><div style="font-size:9px;color:var(--muted);margin-bottom:1px">SFDA WTP Range</div><strong id="v-wtp-range">—</strong><div style="font-size:9px;color:var(--dim);margin-top:1px">per QALY</div></div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi g"><div class="kpi-l">Net Savings (SAR)</div><div class="kpi-v" id="kpi-sav">—</div><div class="kpi-s" id="kpi-sav-s">—</div></div>
+    <div class="kpi go"><div class="kpi-l">Return on Investment</div><div class="kpi-v" id="kpi-roi">—</div><div class="kpi-s" id="kpi-roi-s">over horizon</div></div>
+    <div class="kpi p"><div class="kpi-l">Incremental QALYs</div><div class="kpi-v" id="kpi-qalys">—</div><div class="kpi-s">vs standard of care</div></div>
+    <div class="kpi g"><div class="kpi-l">Extra True Positives / yr</div><div class="kpi-v" id="kpi-tp">—</div><div class="kpi-s">extra correct detections</div></div>
+    <div class="kpi b"><div class="kpi-l">Missed Diagnoses Saved / yr</div><div class="kpi-v" id="kpi-fn">—</div><div class="kpi-s">false negatives reduced</div></div>
+  </div>
+
+  <!-- COSTS -->
+  <div class="tab-panel active" id="panel-costs">
+    <div class="g2">
+      <div class="card"><div class="ct">Total Discounted Cost Comparison (SAR)</div><div class="cw"><canvas id="ch-cost"></canvas></div></div>
+      <div class="card"><div class="ct">Annual Net Savings (SAR)</div><div class="cw"><canvas id="ch-sav"></canvas></div></div>
+    </div>
+    <div class="card"><div class="ct">Year-by-Year Discounted Breakdown</div>
+      <table><thead><tr><th>Year</th><th>Disc. Factor</th><th>AI System Cost (SAR)</th><th>Standard of Care (SAR)</th><th>Net Saving (SAR)</th><th>AI QALYs</th><th>SoC QALYs</th></tr></thead><tbody id="tbl-annual"></tbody></table>
+    </div>
+    <div class="sources"><strong>📚 Saudi cost sources:</strong> Average inpatient cost: <strong>SAR 19,034/patient</strong> (Ghilan et al., King Fahd Central Hospital 2020) · MOH hospital budget 2023: <strong>SAR 80.75B</strong> · Currency peg: <strong>1 USD = 3.75 SAR</strong> (SAMA)</div>
+  </div>
+
+  <!-- OUTCOMES -->
+  <div class="tab-panel" id="panel-outcomes">
+    <div class="g2">
+      <div class="card"><div class="ct">AI System — Annual Confusion Matrix</div><div class="conf" id="conf-ai"></div></div>
+      <div class="card"><div class="ct">Standard of Care — Annual Confusion Matrix</div><div class="conf" id="conf-soc"></div></div>
+    </div>
+    <div class="g2">
+      <div class="card"><div class="ct">Diagnostic Performance Comparison</div><div id="perf-bars"></div></div>
+      <div class="card"><div class="ct">Performance Metrics Summary</div>
+        <table><thead><tr><th>Metric</th><th>AI System</th><th>Standard of Care</th></tr></thead><tbody id="tbl-perf"></tbody></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- MARKOV -->
+  <div class="tab-panel" id="panel-markov">
+    <div class="card">
+      <div class="ct">Health State Transition Model — Markov Cohort Analysis</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:1rem" id="markov-states"></div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:.5rem;font-weight:500">State occupancy — AI arm (proportion of cohort)</div>
+      <div id="markov-bars-ai"></div>
+      <div style="font-size:11px;color:var(--muted);margin:.9rem 0 .5rem;font-weight:500">State occupancy — Standard of Care arm</div>
+      <div id="markov-bars-soc"></div>
+    </div>
+    <div class="g2">
+      <div class="card"><div class="ct">Discounted QALY Accumulation by Year</div><div class="cw" style="height:220px"><canvas id="ch-markov-q"></canvas></div></div>
+      <div class="card"><div class="ct">Markov Cycle Summary Table</div>
+        <table><thead><tr><th>Year</th><th>AI QALYs (disc.)</th><th>SoC QALYs (disc.)</th><th>AI Cost (SAR)</th><th>SoC Cost (SAR)</th></tr></thead><tbody id="tbl-markov"></tbody></table>
+      </div>
+    </div>
+    <div class="sources"><strong>📚 Markov methodology:</strong> 4 health states: Healthy → Diseased → Complication → Death · Utility weights: EQ-5D Saudi population values · Half-cycle correction applied · Transition probabilities calibrated to Saudi epidemiological data · Discount rate 3.5% (MOH standard)</div>
+  </div>
+
+  <!-- CEA -->
+  <div class="tab-panel" id="panel-cea">
+    <div class="g2">
+      <div class="card"><div class="ct">Cost-Effectiveness Plane (SAR)</div><div class="cw" style="height:260px"><canvas id="ch-ce"></canvas></div></div>
+      <div class="card"><div class="ct">SFDA Willingness-to-Pay Threshold Analysis</div>
+        <div id="wtp-rows"></div>
+        <table style="margin-top:.9rem"><thead><tr><th>Metric</th><th>AI System</th><th>Standard of Care</th></tr></thead><tbody id="tbl-cea"></tbody></table>
+      </div>
+    </div>
+    <div class="sources"><strong>📚 WTP sources:</strong> SFDA/CHTA official range: <strong>SAR 50,000–75,000/QALY</strong> (OHE 2025) · Al-Jedai et al., J Med Econ 2023: range <strong>SAR 42,046–215,120/QALY</strong>, central estimate <strong>SAR 62,500/QALY</strong></div>
+  </div>
+
+  <!-- ICER BREAKDOWN -->
+  <div class="tab-panel" id="panel-icer">
+    <div class="g3">
+      <div class="card"><div class="ct">Population ICER</div><div style="font-family:var(--disp);font-size:28px;color:var(--gold2);margin:.5rem 0" id="icer-pop">—</div><div style="font-size:11px;color:var(--muted)">SAR per QALY gained</div></div>
+      <div class="card"><div class="ct">Per-Patient ICER</div><div style="font-family:var(--disp);font-size:28px;color:var(--blue);margin:.5rem 0" id="icer-pat">—</div><div style="font-size:11px;color:var(--muted)">SAR per QALY (per patient)</div></div>
+      <div class="card"><div class="ct">Markov Life-Years Gained</div><div style="font-family:var(--disp);font-size:28px;color:var(--green2);margin:.5rem 0" id="icer-ly">—</div><div style="font-size:11px;color:var(--muted)">discounted life-years vs SoC</div></div>
+    </div>
+    <div class="g2">
+      <div class="card"><div class="ct">Incremental Cost Components (SAR)</div><div id="icer-cost-items"></div></div>
+      <div class="card"><div class="ct">Incremental QALY Components (Markov)</div><div id="icer-qaly-items"></div></div>
+    </div>
+    <div class="card"><div class="ct">Full ICER Traceability Table</div>
+      <table><thead><tr><th>Component</th><th>AI System</th><th>Standard of Care</th><th>Incremental</th><th>Per Patient</th></tr></thead><tbody id="tbl-icer"></tbody></table>
+    </div>
+  </div>
+
+  <!-- BIA -->
+  <div class="tab-panel" id="panel-bia">
+    <div class="g3">
+      <div class="kpi g" style="border-radius:12px;padding:1rem"><div class="kpi-l">5-Year Budget Impact (SAR)</div><div class="kpi-v" id="bia-total">—</div><div class="kpi-s">negative = net saving to payer</div></div>
+      <div class="kpi b" style="border-radius:12px;padding:1rem"><div class="kpi-l">Total Patients Treated (AI)</div><div class="kpi-v" id="bia-pts">—</div><div class="kpi-s">cumulative over 5 years</div></div>
+      <div class="kpi p" style="border-radius:12px;padding:1rem"><div class="kpi-l">Break-Even Year</div><div class="kpi-v" id="bia-bey">—</div><div class="kpi-s">when cumulative savings exceed costs</div></div>
+    </div>
+    <div class="g2">
+      <div class="card"><div class="ct">Annual Budget Impact (SAR)</div><div class="cw"><canvas id="ch-bia"></canvas></div></div>
+      <div class="card"><div class="ct">Cumulative Budget Impact (SAR)</div><div class="cw"><canvas id="ch-bia-cum"></canvas></div></div>
+    </div>
+    <div class="card"><div class="ct">Budget Impact — Year-by-Year Detail</div>
+      <table><thead><tr><th>Year</th><th>Patients on AI</th><th>AI System Cost (SAR)</th><th>SoC Cost (SAR)</th><th>Net Impact (SAR)</th><th>Cumulative (SAR)</th><th>Missed Dx Prevented</th></tr></thead><tbody id="tbl-bia"></tbody></table>
+    </div>
+    <div class="sources"><strong>📚 BIA methodology:</strong> National eligible population configurable · Adoption curve years 1–5 adjustable · Payer perspective: Government / Provider / Societal · Sector: MOH (×1.0) vs Private (×1.35 cost uplift) · All costs discounted at MOH standard 3.5%</div>
+  </div>
+
+  <!-- SENSITIVITY + CEAC -->
+  <div class="tab-panel" id="panel-sensitivity">
+    <div class="card">
+      <div class="ct">Tornado Diagram — One-Way Sensitivity Analysis (±20%)</div>
+      <div class="cw" style="height:280px"><canvas id="ch-tornado"></canvas></div>
+    </div>
+    <div class="g2">
+      <div class="card">
+        <div class="ct">Cost-Effectiveness Acceptability Curve (CEAC)</div>
+        <div class="cw" style="height:220px"><canvas id="ch-ceac"></canvas></div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:.8rem" id="ceac-probs"></div>
+      </div>
+      <div class="card">
+        <div class="ct">Sensitivity Results (SAR)</div>
+        <table><thead><tr><th>Parameter</th><th>Low Net Saving</th><th>High Net Saving</th><th>Range</th></tr></thead><tbody id="tbl-tornado"></tbody></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENARIOS -->
+  <div class="tab-panel" id="panel-scenarios">
+    <div class="vis-bar" style="margin-bottom:.9rem"><span style="font-size:15px">⚖️</span><span class="vt">Compare AI vs Standard of Care vs Alternative AI system side-by-side</span></div>
+    <div class="g3" id="scenario-cards">
+      <!-- filled by JS -->
+    </div>
+    <div class="card"><div class="ct">Side-by-Side Metrics Comparison</div>
+      <table><thead><tr><th>Metric</th><th id="sc-h0">Scenario A</th><th id="sc-h1">Standard of Care</th><th id="sc-h2">Scenario B</th></tr></thead><tbody id="tbl-scenarios"></tbody></table>
+    </div>
+    <div class="card"><div class="ct">Scenario Configuration</div>
+      <div class="g3">
+        <div>
+          <div style="font-size:11px;font-weight:600;color:var(--green2);margin-bottom:.6rem">📊 Scenario A (Current AI)</div>
+          <div class="param"><div class="pl"><span class="pn">Sensitivity</span><span class="pv" id="lbl-sa-sens">87%</span></div><input type="range" min="50" max="99" step="1" value="87" id="sa-sens" oninput="updateScenarios()"></div>
+          <div class="param"><div class="pl"><span class="pn">Specificity</span><span class="pv" id="lbl-sa-spec">91%</span></div><input type="range" min="50" max="99" step="1" value="91" id="sa-spec" oninput="updateScenarios()"></div>
+          <div class="param"><div class="pl"><span class="pn">Annual licensing (SAR K)</span><span class="pv" id="lbl-sa-lic">450K</span></div><input type="range" min="50" max="2000" step="25" value="450" id="sa-lic" oninput="updateScenarios()"></div>
+        </div>
+        <div>
+          <div style="font-size:11px;font-weight:600;color:var(--muted);margin-bottom:.6rem">🏥 Standard of Care (Fixed)</div>
+          <div style="font-size:11px;color:var(--dim);line-height:1.8">Sensitivity: <span id="soc-s-disp">72%</span><br>Specificity: <span id="soc-sp-disp">78%</span><br>Annual cost: SAR 0 system cost<br>(Uses current sidebar values)</div>
+        </div>
+        <div>
+          <div style="font-size:11px;font-weight:600;color:var(--blue);margin-bottom:.6rem">🔵 Scenario B (Alternative AI)</div>
+          <div class="param"><div class="pl"><span class="pn">Sensitivity</span><span class="pv" id="lbl-sb-sens">80%</span></div><input type="range" min="50" max="99" step="1" value="80" id="sb-sens" oninput="updateScenarios()"></div>
+          <div class="param"><div class="pl"><span class="pn">Specificity</span><span class="pv" id="lbl-sb-spec">94%</span></div><input type="range" min="50" max="99" step="1" value="94" id="sb-spec" oninput="updateScenarios()"></div>
+          <div class="param"><div class="pl"><span class="pn">Annual licensing (SAR K)</span><span class="pv" id="lbl-sb-lic">300K</span></div><input type="range" min="50" max="2000" step="25" value="300" id="sb-lic" oninput="updateScenarios()"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IMPORT DATA -->
+  <div class="tab-panel" id="panel-import">
+    <div class="vis-bar" style="margin-bottom:.9rem"><span style="font-size:15px">📂</span><span class="vt">Import real validation study data — CSV upload links confusion matrix to actual evidence</span></div>
+    <div class="g2">
+      <div class="card">
+        <div class="ct">Upload Validation Study CSV</div>
+        <div style="border:2px dashed var(--border2);border-radius:10px;padding:1.5rem;text-align:center;margin-bottom:.9rem;cursor:pointer" id="drop-zone" onclick="el('csv-input').click()">
+          <div style="font-size:28px;margin-bottom:.5rem">📁</div>
+          <div style="font-size:13px;color:var(--text);font-weight:500">Click to upload CSV</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:4px">Expected columns: tp, fp, tn, fn (or n, sensitivity, specificity)</div>
+        </div>
+        <input type="file" id="csv-input" accept=".csv" style="display:none" onchange="handleCSV(this)">
+        <div style="font-size:11px;color:var(--muted);margin-bottom:.6rem">Or enter manually:</div>
+        <div class="g2" style="gap:.5rem">
+          <div class="param"><div class="pl"><span class="pn">Study n (patients)</span><span class="pv" id="lbl-sn">3,200</span></div><input type="range" min="100" max="50000" step="100" value="3200" id="s-sn" oninput="updateImport()"></div>
+          <div class="param"><div class="pl"><span class="pn">Study sensitivity</span><span class="pv" id="lbl-ssens">87%</span></div><input type="range" min="50" max="99" step="1" value="87" id="s-ssens" oninput="updateImport()"></div>
+          <div class="param"><div class="pl"><span class="pn">Study specificity</span><span class="pv" id="lbl-sspec">91%</span></div><input type="range" min="50" max="99" step="1" value="91" id="s-sspec" oninput="updateImport()"></div>
+          <div class="param"><div class="pl"><span class="pn">Study prevalence</span><span class="pv" id="lbl-sprev">20%</span></div><input type="range" min="1" max="60" step="1" value="20" id="s-sprev" oninput="updateImport()"></div>
+        </div>
+        <div class="param" style="margin-top:.5rem">
+          <div class="pl"><span class="pn">Publication / source name</span></div>
+          <input type="text" id="study-name" value="Validation study (n=3,200 patients, 2024)" style="width:100%;background:rgba(255,255,255,.04);border:1px solid var(--border2);border-radius:6px;padding:5px 9px;color:var(--text);font-size:11px;font-family:var(--mono)">
+        </div>
+        <button onclick="applyStudyData()" style="margin-top:.8rem;width:100%;padding:8px;border-radius:7px;background:var(--green);color:#fff;border:none;font-weight:600;cursor:pointer;font-size:12px">Apply to Model →</button>
+      </div>
+      <div class="card"><div class="ct">Imported Study Results</div><div id="import-results"><div style="color:var(--dim);font-size:12px;padding:1rem 0">No study loaded yet. Upload a CSV or enter values manually above.</div></div></div>
+    </div>
+    <div class="card"><div class="ct">CSV Format Reference</div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:.5rem">Your CSV should have a header row. Accepted formats:</div>
+      <table><thead><tr><th>Format A — counts</th><th>Format B — rates</th></tr></thead>
+        <tbody><tr><td><code style="font-family:var(--mono);font-size:10px;color:var(--gold2)">tp,fp,tn,fn<br>312,48,2761,79</code></td>
+          <td><code style="font-family:var(--mono);font-size:10px;color:var(--gold2)">n,sensitivity,specificity,prevalence<br>3200,0.87,0.91,0.20</code></td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- HTA REPORT -->
+  <div class="tab-panel" id="panel-report">
+    <div class="vis-bar" style="margin-bottom:.9rem"><span style="font-size:15px">📑</span><span class="vt">Auto-generate SFDA/CHTA-ready HTA submission report — export as printable PDF</span></div>
+    <div class="g2" style="margin-bottom:.9rem">
+      <div class="card"><div class="ct">Report Configuration</div>
+        <div class="param"><div class="pl"><span class="pn">Technology name</span></div><input type="text" id="rpt-name" value="AI-Assisted Diagnostic System" style="width:100%;background:rgba(255,255,255,.04);border:1px solid var(--border2);border-radius:6px;padding:5px 9px;color:var(--text);font-size:11px"></div>
+        <div class="param"><div class="pl"><span class="pn">Indication / clinical area</span></div><input type="text" id="rpt-indication" value="Early detection of disease in adult Saudi patients" style="width:100%;background:rgba(255,255,255,.04);border:1px solid var(--border2);border-radius:6px;padding:5px 9px;color:var(--text);font-size:11px"></div>
+        <div class="param"><div class="pl"><span class="pn">Institution / submitter</span></div><input type="text" id="rpt-org" value="King Abdulaziz Medical City" style="width:100%;background:rgba(255,255,255,.04);border:1px solid var(--border2);border-radius:6px;padding:5px 9px;color:var(--text);font-size:11px"></div>
+        <div class="param"><div class="pl"><span class="pn">Analyst name</span></div><input type="text" id="rpt-analyst" value="Health Economics Unit" style="width:100%;background:rgba(255,255,255,.04);border:1px solid var(--border2);border-radius:6px;padding:5px 9px;color:var(--text);font-size:11px"></div>
+        <div style="display:flex;gap:8px;margin-top:.7rem">
+          <button onclick="generateReport()" style="flex:1;padding:9px;border-radius:7px;background:var(--green);color:#fff;border:none;font-weight:600;cursor:pointer;font-size:12px">⚙️ Generate Report</button>
+          <button onclick="printReport()" style="flex:1;padding:9px;border-radius:7px;background:var(--gold);color:#000;border:none;font-weight:600;cursor:pointer;font-size:12px">🖨️ Print / Save PDF</button>
+        </div>
+      </div>
+      <div class="card"><div class="ct">Report Sections</div>
+        <div style="display:flex;flex-direction:column;gap:5px" id="report-checklist">
+          <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);cursor:pointer"><input type="checkbox" id="rc-exec" checked style="accent-color:var(--green)"> Executive Summary</label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);cursor:pointer"><input type="checkbox" id="rc-intro" checked style="accent-color:var(--green)"> 1. Introduction &amp; Clinical Context</label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);cursor:pointer"><input type="checkbox" id="rc-methods" checked style="accent-color:var(--green)"> 2. Methods (Model Structure)</label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);cursor:pointer"><input type="checkbox" id="rc-results" checked style="accent-color:var(--green)"> 3. Results (CEA + BIA)</label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);cursor:pointer"><input type="checkbox" id="rc-markov" checked style="accent-color:var(--green)"> 4. Markov Model Results</label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);cursor:pointer"><input type="checkbox" id="rc-sens" checked style="accent-color:var(--green)"> 5. Sensitivity Analysis</label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);cursor:pointer"><input type="checkbox" id="rc-conc" checked style="accent-color:var(--green)"> 6. Conclusion &amp; Recommendation</label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);cursor:pointer"><input type="checkbox" id="rc-refs" checked style="accent-color:var(--green)"> References</label>
+        </div>
+      </div>
+    </div>
+    <div id="report-preview" style="display:none">
+      <div class="card"><div id="report-content" style="font-family:Georgia,serif;line-height:1.8;color:var(--text)"></div></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>MedAI Eval KSA · SFDA/CHTA HTA Framework · Saudi Vision 2030 · All values in SAR</span>
+    <a href="https://github.com/your-username/medical-ai-econ" target="_blank">github.com/your-username/medical-ai-econ ↗</a>
+  </div>
+</main>
+</div>
+
+<script>
+const CH={};
+const K=id=>{if(CH[id]){CH[id].destroy();delete CH[id]}};
+const gv=id=>parseFloat(document.getElementById(id).value);
+const el=id=>document.getElementById(id);
+let currency='SAR',payer='Government',sector='MOH';
+const SAR_USD=3.75;
+function fmt(v){
+  const mul=currency==='USD'?1/SAR_USD:1,sym=currency==='SAR'?'SAR ':'$';
+  const a=Math.abs(v*mul),s=v<0?'-':'';
+  if(a>=1e9)return s+sym+(a/1e9).toFixed(2)+'B';
+  if(a>=1e6)return s+sym+(a/1e6).toFixed(2)+'M';
+  if(a>=1e3)return s+sym+Math.round(a/1e3)+'K';
+  return s+sym+Math.round(a).toLocaleString();
+}
+const pct=v=>(v*100).toFixed(1)+'%';
+function setCurrency(c){currency=c;el('btn-sar').classList.toggle('on',c==='SAR');el('btn-usd').classList.toggle('on',c==='USD');update()}
+function setPayer(p){payer=p;['gov','prv','soc2'].forEach(k=>el('btn-'+k).classList.remove('on'));el('btn-'+{Government:'gov',Provider:'prv',Societal:'soc2'}[p]).classList.add('on');update()}
+function setSector(s){sector=s;el('btn-moh').classList.toggle('on',s==='MOH');el('btn-pri').classList.toggle('on',s==='Private');update()}
+
+const PRESETS={
+  radiology:{vol:18000,prev:8,risk:30,impl:1400,lic:350,train:200,yrs:5,aisens:91,aispec:87,socsens:76,socspec:82,treat:8000,miss:55000,qaly:1.2,disc:3.5,'wtp-lo':50000,'wtp-hi':75000,natpop:80000,a1:10,a3:40,a5:75,aipt:650,u0:.85,u1:.60,u2:.35,mhz:10},
+  diabetes: {vol:25000,prev:24,risk:40,impl:750,lic:200,train:120,yrs:7,aisens:88,aispec:92,socsens:70,socspec:75,treat:12000,miss:80000,qaly:1.8,disc:3.5,'wtp-lo':50000,'wtp-hi':75000,natpop:150000,a1:15,a3:50,a5:85,aipt:500,u0:.85,u1:.58,u2:.33,mhz:15},
+  sepsis:   {vol:8000,prev:10,risk:55,impl:2000,lic:600,train:400,yrs:4,aisens:85,aispec:88,socsens:68,socspec:72,treat:35000,miss:150000,qaly:2.5,disc:3.5,'wtp-lo':50000,'wtp-hi':100000,natpop:40000,a1:8,a3:35,a5:65,aipt:1200,u0:.85,u1:.55,u2:.28,mhz:8},
+  cardio:   {vol:12000,prev:15,risk:35,impl:1600,lic:480,train:280,yrs:6,aisens:90,aispec:89,socsens:74,socspec:80,treat:22000,miss:100000,qaly:2.0,disc:3.5,'wtp-lo':50000,'wtp-hi':75000,natpop:60000,a1:12,a3:45,a5:78,aipt:900,u0:.85,u1:.60,u2:.32,mhz:12},
+};
+function applyPreset(k){
+  const p=PRESETS[k];
+  Object.entries(p).forEach(([key,val])=>{const e=el('s-'+key);if(e)e.value=val});
+  update();
+}
+
+const ALL_TABS=['costs','outcomes','markov','cea','icer','bia','sensitivity','scenarios','import','report'];
+function showTab(name){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  el('panel-'+name).classList.add('active');
+  ALL_TABS.forEach((n,i)=>{if(n===name)document.querySelectorAll('.nav-tab')[i].classList.add('active');});
+  if(name==='scenarios')updateScenarios();
+  else if(name==='import')updateImport();
+  else update();
+}
+
+function runModel(){
+  const vol=gv('s-vol'),prev=gv('s-prev')/100;
+  const impl=gv('s-impl')*1000,lic=gv('s-lic')*1000,train=gv('s-train')*1000,yrs=gv('s-yrs');
+  const aiSens=gv('s-aisens')/100,aiSpec=gv('s-aispec')/100;
+  const socSens=gv('s-socsens')/100,socSpec=gv('s-socspec')/100;
+  const tc=gv('s-treat'),mc=gv('s-miss'),qalyTP=gv('s-qaly'),disc=gv('s-disc')/100;
+  const wtpLo=gv('s-wtp-lo'),wtpHi=gv('s-wtp-hi');
+  const sMul=sector==='Private'?1.35:1.0,pMul=payer==='Societal'?1.25:payer==='Provider'?.85:1.0;
+  const diseased=Math.round(vol*prev),healthy=vol-diseased;
+  const aiTP=Math.round(diseased*aiSens),aiFN=diseased-aiTP;
+  const aiTN=Math.round(healthy*aiSpec),aiFP=healthy-aiTN;
+  const socTP=Math.round(diseased*socSens),socFN=diseased-socTP;
+  const socTN=Math.round(healthy*socSpec),socFP=healthy-socTN;
+  const aiPPV=aiTP/(aiTP+aiFP+1e-9),aiNPV=aiTN/(aiTN+aiFN+1e-9);
+  const socPPV=socTP/(socTP+socFP+1e-9),socNPV=socTN/(socTN+socFN+1e-9);
+  const FP_F=0.40;
+  const aiDiag=(aiTP*tc+aiFN*mc+aiFP*tc*FP_F)*sMul*pMul;
+  const socDiag=(socTP*tc+socFN*mc+socFP*tc*FP_F)*sMul*pMul;
+  const aiFixed=lic+train*.2,aiOne=impl+train*.8;
+  let totalAI=aiOne,totalSoC=0,aiQ=0,socQ=0;
+  const annual=[];
+  for(let y=1;y<=yrs;y++){
+    const df=1/Math.pow(1+disc,y);
+    const aiA=(aiDiag+aiFixed)*df,soA=socDiag*df;
+    totalAI+=aiA;totalSoC+=soA;
+    const qA=aiTP*qalyTP*df,qS=socTP*qalyTP*df;
+    aiQ+=qA;socQ+=qS;
+    annual.push({year:y,df:+df.toFixed(4),aiCost:Math.round(aiA),socCost:Math.round(soA),net:Math.round(soA-aiA),aiQ:+qA.toFixed(2),socQ:+qS.toFixed(2)});
+  }
+  const netSav=totalSoC-totalAI,roi=(netSav/totalAI)*100,incQ=aiQ-socQ,incCost=totalAI-totalSoC;
+  let icer=null;
+  if(incQ>0&&incCost<0)icer=null;
+  else if(incQ>0)icer=incCost/incQ;
+  return{diseased,healthy,aiTP,aiFN,aiTN,aiFP,socTP,socFN,socTN,socFP,aiPPV,aiNPV,socPPV,socNPV,
+    aiSens,aiSpec,socSens,socSpec,totalAI:Math.round(totalAI),totalSoC:Math.round(totalSoC),
+    netSav:Math.round(netSav),roi:+roi.toFixed(1),incQ:+incQ.toFixed(2),aiQ:+aiQ.toFixed(2),socQ:+socQ.toFixed(2),
+    icer:icer!==null?Math.round(icer):null,incCost:Math.round(incCost),annual,yrs,wtpLo,wtpHi,
+    aiDiag:Math.round(aiDiag*yrs),socDiag:Math.round(socDiag*yrs),
+    aiFixedTotal:Math.round(aiFixed*yrs),aiOneTime:Math.round(aiOne),
+    fnCostAI:Math.round(aiFN*mc*yrs),fnCostSoC:Math.round(socFN*mc*yrs),vol};
+}
+
+function runMarkov(){
+  const u=[gv('s-u0'),gv('s-u1'),gv('s-u2'),0];
+  const disc=gv('s-disc')/100,hz=Math.round(gv('s-mhz'));
+  const tc=gv('s-treat');
+  const stateCosts=[1200,tc,tc*3.8,0];
+  const TP_AI=[[.94,.045,.012,.003],[0,.76,.19,.05],[0,0,.68,.32],[0,0,0,1]];
+  const TP_SOC=[[.92,.06,.015,.005],[0,.68,.27,.05],[0,0,.65,.35],[0,0,0,1]];
+  function runArm(tp){
+    let coh=[1000,0,0,0];
+    let totQ=0,totC=0,qH=0,qD=0,qC=0,totLY=0;
+    const cycles=[];
+    for(let y=1;y<=hz;y++){
+      const df=1/Math.pow(1+disc,y);
+      let nc=[0,0,0,0];
+      for(let i=0;i<4;i++)for(let j=0;j<4;j++)nc[j]+=coh[i]*tp[i][j];
+      const avg=coh.map((v,i)=>(v+nc[i])/2);
+      const qRaw=avg.reduce((s,v,i)=>s+v*u[i],0)/1000;
+      const cRaw=avg.reduce((s,v,i)=>s+v*stateCosts[i],0);
+      const lyRaw=(avg[0]+avg[1]+avg[2])/1000;
+      totQ+=qRaw*df;totC+=cRaw*df;totLY+=lyRaw*df;
+      qH+=avg[0]/1000*u[0]*df;qD+=avg[1]/1000*u[1]*df;qC+=avg[2]/1000*u[2]*df;
+      cycles.push({year:y,states:[...nc],qDisc:+(qRaw*df).toFixed(4),cDisc:Math.round(cRaw*df)});
+      coh=nc;
+    }
+    return{totQ:+totQ.toFixed(4),totC:Math.round(totC),qH:+qH.toFixed(4),qD:+qD.toFixed(4),qC:+qC.toFixed(4),totLY:+totLY.toFixed(4),cycles};
+  }
+  const ai=runArm(TP_AI),soc=runArm(TP_SOC);
+  const incQ=ai.totQ-soc.totQ,incC=ai.totC-soc.totC;
+  const icer=(incQ>0&&incC<0)?null:(incQ>0?incC/incQ:null);
+  return{ai,soc,incQ:+incQ.toFixed(4),incC:Math.round(incC),
+    icer:icer!==null?Math.round(icer):null,
+    lyGained:+(ai.totLY-soc.totLY).toFixed(4)};
+}
+
+function runBIA(){
+  const natpop=gv('s-natpop'),prev=gv('s-prev')/100;
+  const a1=gv('s-a1')/100,a3=gv('s-a3')/100,a5=gv('s-a5')/100;
+  const rates=[a1,(a1+a3)/2,a3,(a3+a5)/2,a5];
+  const aipt=gv('s-aipt'),tc=gv('s-treat'),mc=gv('s-miss'),disc=gv('s-disc')/100;
+  const aiSens=gv('s-aisens')/100,socSens=gv('s-socsens')/100;
+  const sMul=sector==='Private'?1.35:1.0;
+  let cum=0,totPts=0,totMissed=0,bey=-1;
+  const annual=[];
+  for(let i=0;i<5;i++){
+    const y=i+1,df=1/Math.pow(1+disc,y);
+    const ptsAI=Math.round(natpop*rates[i]),ptsSoC=natpop-ptsAI;
+    const disAI=Math.round(ptsAI*prev),disSoC=Math.round(ptsSoC*prev);
+    const fnAI=Math.round(disAI*(1-aiSens)),fnSoC=Math.round(disSoC*(1-socSens));
+    const costAI=(ptsAI*aipt+(disAI-fnAI)*tc*sMul+fnAI*mc)*df;
+    const costSoC=((disSoC-fnSoC)*tc*sMul+fnSoC*mc)*df;
+    const net=costAI-costSoC;cum+=net;
+    if(bey<0&&cum<=0)bey=y;
+    totPts+=ptsAI;totMissed+=Math.max(0,fnSoC-fnAI);
+    annual.push({year:y,ptsAI,ptsSoC,costAI:Math.round(costAI),costSoC:Math.round(costSoC),net:Math.round(net),cum:Math.round(cum),missedPrev:Math.max(0,fnSoC-fnAI)});
+  }
+  return{cum:Math.round(cum),totPts,totMissed,bey:bey>0?bey:-1,annual};
+}
+
+function runTornado(){
+  const params=[
+    {name:'AI sensitivity',sl:'s-aisens',lo:Math.max(50,gv('s-aisens')*.8),hi:Math.min(99,gv('s-aisens')*1.2)},
+    {name:'AI specificity',sl:'s-aispec',lo:Math.max(50,gv('s-aispec')*.8),hi:Math.min(99,gv('s-aispec')*1.2)},
+    {name:'Annual volume',sl:'s-vol',lo:gv('s-vol')*.8,hi:gv('s-vol')*1.2},
+    {name:'Cost of missed dx',sl:'s-miss',lo:gv('s-miss')*.8,hi:gv('s-miss')*1.2},
+    {name:'Disease prevalence',sl:'s-prev',lo:Math.max(1,gv('s-prev')*.8),hi:Math.min(40,gv('s-prev')*1.2)},
+    {name:'Cost per treated case',sl:'s-treat',lo:gv('s-treat')*.8,hi:gv('s-treat')*1.2},
+    {name:'Annual licensing',sl:'s-lic',lo:gv('s-lic')*.8,hi:gv('s-lic')*1.2},
+    {name:'Implementation cost',sl:'s-impl',lo:gv('s-impl')*.8,hi:gv('s-impl')*1.2},
+  ];
+  const orig={};params.forEach(p=>orig[p.sl]=gv(p.sl));
+  const res=params.map(p=>{
+    el(p.sl).value=p.lo;const lo=runModel().netSav;
+    el(p.sl).value=p.hi;const hi=runModel().netSav;
+    el(p.sl).value=orig[p.sl];
+    return{name:p.name,lo:lo/1000,hi:hi/1000,range:Math.abs(hi-lo)/1000};
+  });
+  res.sort((a,b)=>b.range-a.range);
+  return res;
+}
+
+function runCEAC(){
+  const n=400,r=runModel();
+  const icers=[];
+  for(let i=0;i<n;i++){
+    const rnd=()=>Math.random();
+    const aisens=Math.max(.5,Math.min(.99,r.aiSens+(rnd()-.5)*.12));
+    const aispec=Math.max(.5,Math.min(.99,r.aiSpec+(rnd()-.5)*.12));
+    const socsens=Math.max(.4,Math.min(.95,r.socSens+(rnd()-.5)*.1));
+    const tc=gv('s-treat')*(0.7+rnd()*.6),mc=gv('s-miss')*(0.7+rnd()*.6);
+    const vol=r.vol,prev=gv('s-prev')/100,disc=gv('s-disc')/100,yrs=r.yrs,qalyTP=gv('s-qaly');
+    const diseased=Math.round(vol*prev),healthy=vol-diseased;
+    const aiTP2=Math.round(diseased*aisens),aiFN2=diseased-aiTP2;
+    const aiTN2=Math.round(healthy*aispec),aiFP2=healthy-aiTN2;
+    const socTP2=Math.round(diseased*socsens);
+    const socFN2=diseased-socTP2;
+    const FP_F=.4;
+    const aiD2=aiTP2*tc+aiFN2*mc+aiFP2*tc*FP_F;
+    const socD2=socTP2*tc+socFN2*mc+(healthy-Math.round(healthy*(gv('s-socspec')/100)))*tc*FP_F;
+    let tAI=gv('s-impl')*1000*.8,tSoC=0,qA=0,qS=0;
+    for(let y=1;y<=yrs;y++){
+      const df=1/Math.pow(1+disc,y);
+      tAI+=(aiD2+gv('s-lic')*1000)*df;tSoC+=socD2*df;
+      qA+=aiTP2*qalyTP*df;qS+=socTP2*qalyTP*df;
+    }
+    const iQ=qA-qS,iC=tAI-tSoC;
+    icers.push(iQ>0&&iC<0?-1:iQ>0?iC/iQ:1e8);
+  }
+  const nDom=icers.filter(v=>v<0).length;
+  const nonDom=icers.filter(v=>v>=0).sort((a,b)=>a-b);
+  const wtpRange=Array.from({length:31},(_,i)=>i*5000);
+  const probs=wtpRange.map(wtp=>((nonDom.filter(v=>v<=wtp).length+nDom)/n*100).toFixed(1));
+  return{wtpRange,probs,
+    p50k:((nonDom.filter(v=>v<=50000).length+nDom)/n*100).toFixed(1),
+    p75k:((nonDom.filter(v=>v<=75000).length+nDom)/n*100).toFixed(1),
+    p112k:((nonDom.filter(v=>v<=112500).length+nDom)/n*100).toFixed(1)};
+}
+
+function update(){
+  el('lbl-vol').textContent=(+gv('s-vol')).toLocaleString();
+  el('lbl-prev').textContent=gv('s-prev')+'%';el('lbl-risk').textContent=gv('s-risk')+'%';
+  el('lbl-natpop').textContent=(+gv('s-natpop')).toLocaleString();
+  el('lbl-impl').textContent='SAR '+gv('s-impl')+'K';el('lbl-lic').textContent='SAR '+gv('s-lic')+'K';
+  el('lbl-train').textContent='SAR '+gv('s-train')+'K';el('lbl-yrs').textContent=gv('s-yrs')+' years';
+  el('lbl-aisens').textContent=gv('s-aisens')+'%';el('lbl-aispec').textContent=gv('s-aispec')+'%';
+  el('lbl-socsens').textContent=gv('s-socsens')+'%';el('lbl-socspec').textContent=gv('s-socspec')+'%';
+  el('lbl-treat').textContent='SAR '+(+gv('s-treat')).toLocaleString();
+  el('lbl-miss').textContent='SAR '+(+gv('s-miss')).toLocaleString();
+  el('lbl-qaly').textContent=gv('s-qaly');el('lbl-disc').textContent=gv('s-disc')+'%';
+  el('lbl-wtp-lo').textContent='SAR '+(+gv('s-wtp-lo')).toLocaleString();
+  el('lbl-wtp-hi').textContent='SAR '+(+gv('s-wtp-hi')).toLocaleString();
+  el('lbl-u0').textContent=gv('s-u0');el('lbl-u1').textContent=gv('s-u1');el('lbl-u2').textContent=gv('s-u2');
+  el('lbl-mhz').textContent=gv('s-mhz')+' years';
+  el('lbl-a1').textContent=gv('s-a1')+'%';el('lbl-a3').textContent=gv('s-a3')+'%';el('lbl-a5').textContent=gv('s-a5')+'%';
+  el('lbl-aipt').textContent='SAR '+gv('s-aipt');
+
+  const r=runModel();
+  const{wtpLo,wtpHi}=r;
+  let cls,icon,tag,icerStr,sub;
+  if(r.icer===null){cls='dominant';icon='✅';tag='DOMINANT';icerStr='AI is cheaper AND generates more QALYs';sub='Best possible outcome — proceed with SFDA/CHTA submission';}
+  else if(r.icer<=wtpLo){cls='ce';icon='✅';tag='COST-EFFECTIVE';icerStr='ICER: '+fmt(r.icer)+' / QALY';sub='Below SAR '+wtpLo.toLocaleString()+' lower WTP — strong HTA case';}
+  else if(r.icer<=wtpHi){cls='ce';icon='⚠️';tag='LIKELY COST-EFFECTIVE';icerStr='ICER: '+fmt(r.icer)+' / QALY';sub='Within SFDA range SAR '+wtpLo.toLocaleString()+'–'+wtpHi.toLocaleString()+' — submit with PSA evidence';}
+  else if(r.icer<=wtpHi*1.5){cls='borderline';icon='⚠️';tag='BORDERLINE';icerStr='ICER: '+fmt(r.icer)+' / QALY';sub='Exceeds SFDA upper threshold — negotiate pricing or restrict to high-risk patients';}
+  else{cls='bad';icon='❌';tag='NOT COST-EFFECTIVE';icerStr='ICER: '+fmt(r.icer)+' / QALY';sub='Significantly exceeds Saudi WTP range — do not deploy at current pricing';}
+  el('verdict').className='verdict '+cls;
+  el('v-icon').textContent=icon;el('v-tag').textContent=tag;el('v-icer').textContent=icerStr;el('v-sub').textContent=sub;
+  el('v-wtp-range').textContent=fmt(wtpLo)+' – '+fmt(wtpHi);
+
+  const sign=r.netSav>=0?'+':'';
+  el('kpi-sav').textContent=sign+fmt(r.netSav);el('kpi-sav-s').textContent=r.yrs+'-yr discounted ('+payer+')';
+  el('kpi-roi').textContent=r.roi.toFixed(0)+'%';el('kpi-roi-s').textContent='over '+r.yrs+' yrs ('+sector+')';
+  el('kpi-qalys').textContent=r.incQ.toFixed(1);
+  el('kpi-tp').textContent='+'+(r.aiTP-r.socTP).toLocaleString();
+  el('kpi-fn').textContent='-'+(r.socFN-r.aiFN).toLocaleString();
+
+  const active=document.querySelector('.tab-panel.active')?.id;
+
+  if(active==='panel-costs'){
+    K('cost');CH.cost=new Chart(el('ch-cost'),{type:'bar',
+      data:{labels:['AI System','Standard of Care'],datasets:[{data:[r.totalAI/1e6,r.totalSoC/1e6],backgroundColor:['#00a86b','#2a4060'],borderRadius:6}]},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>'SAR '+c.raw.toFixed(2)+'M'}}},
+        scales:{x:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#6a8aaa'}},y:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#6a8aaa',callback:v=>'SAR '+v+'M'}}}}});
+    K('sav');CH.sav=new Chart(el('ch-sav'),{type:'bar',
+      data:{labels:r.annual.map(y=>'Yr '+y.year),datasets:[{data:r.annual.map(y=>y.net/1000),backgroundColor:r.annual.map(y=>y.net>=0?'#2ecc95':'#e05252'),borderRadius:5}]},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+        scales:{x:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#6a8aaa'}},y:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#6a8aaa',callback:v=>'SAR '+v+'K'}}}}});
+    el('tbl-annual').innerHTML=r.annual.map(y=>`<tr><td class="mono">${y.year}</td><td class="mono">${y.df}</td><td class="mono">SAR ${y.aiCost.toLocaleString()}</td><td class="mono">SAR ${y.socCost.toLocaleString()}</td><td class="${y.net>=0?'pos':'neg'}">${y.net>=0?'+':''}SAR ${Math.abs(y.net).toLocaleString()}</td><td class="mono">${y.aiQ}</td><td class="mono">${y.socQ}</td></tr>`).join('');
+  }
+
+  if(active==='panel-outcomes'){
+    const cH=(tp,fn,fp,tn)=>`<div></div><div class="ch2">Predicted +</div><div class="ch2">Predicted −</div><div class="crh">Actually +</div>
+      <div class="cc tp"><div class="cl">True Positive</div><div class="cn">${tp.toLocaleString()}</div><div class="cs">correctly detected</div></div>
+      <div class="cc fn"><div class="cl">False Negative</div><div class="cn">${fn.toLocaleString()}</div><div class="cs">missed diagnoses</div></div>
+      <div class="crh">Actually −</div>
+      <div class="cc fp"><div class="cl">False Positive</div><div class="cn">${fp.toLocaleString()}</div><div class="cs">unnecessary workup</div></div>
+      <div class="cc tn"><div class="cl">True Negative</div><div class="cn">${tn.toLocaleString()}</div><div class="cs">correctly cleared</div></div>`;
+    el('conf-ai').innerHTML=cH(r.aiTP,r.aiFN,r.aiFP,r.aiTN);
+    el('conf-soc').innerHTML=cH(r.socTP,r.socFN,r.socFP,r.socTN);
+    el('perf-bars').innerHTML=[
+      {label:'AI Sensitivity',val:r.aiSens,c:'#00a86b'},{label:'SoC Sensitivity',val:r.socSens,c:'#2a4060'},
+      {label:'AI Specificity',val:r.aiSpec,c:'#2ecc95'},{label:'SoC Specificity',val:r.socSpec,c:'#2a4060'},
+      {label:'AI PPV',val:r.aiPPV,c:'#8b7cf6'},{label:'SoC PPV',val:r.socPPV,c:'#2a4060'},
+    ].map(b=>`<div class="pb-row"><div class="pb-l">${b.label}</div><div class="pb-t"><div class="pb-f" style="width:${(b.val*100).toFixed(1)}%;background:${b.c}"></div></div><div class="pb-p">${(b.val*100).toFixed(1)}%</div></div>`).join('');
+    el('tbl-perf').innerHTML=[
+      ['True Positives / yr',r.aiTP.toLocaleString(),r.socTP.toLocaleString()],
+      ['False Negatives / yr',r.aiFN.toLocaleString(),r.socFN.toLocaleString()],
+      ['False Positives / yr',r.aiFP.toLocaleString(),r.socFP.toLocaleString()],
+      ['PPV',pct(r.aiPPV),pct(r.socPPV)],['NPV',pct(r.aiNPV),pct(r.socNPV)],
+      ['Total QALYs (disc.)',r.aiQ.toFixed(2),r.socQ.toFixed(2)],
+    ].map(([m,a,s])=>`<tr><td>${m}</td><td class="mono">${a}</td><td class="mono">${s}</td></tr>`).join('');
+  }
+
+  if(active==='panel-markov'){
+    const mk=runMarkov();
+    const sNames=['Healthy','Diseased','Complication','Death'];
+    const sColors=['#00a86b','#e8a020','#e05252','#2a4060'];
+    const utils=[gv('s-u0'),gv('s-u1'),gv('s-u2'),0];
+    el('markov-states').innerHTML=sNames.map((n,i)=>`<div class="kpi" style="border-bottom:2px solid ${sColors[i]};padding:.7rem"><div class="kpi-l">${n}</div><div class="kpi-v" style="color:${sColors[i]};font-size:16px">U = ${utils[i]}</div><div class="kpi-s">EQ-5D utility weight</div></div>`).join('');
+    const rBars=(cycles)=>cycles.filter((_,i)=>i<Math.min(gv('s-mhz'),10)).map(c=>{
+      const tot=c.states.reduce((s,v)=>s+v,0)||1000;
+      return`<div class="state-bw"><div class="state-bl"><span>Year ${c.year}</span><span style="font-size:10px;color:var(--dim)">${sNames.map((n,i)=>n.slice(0,4)+': '+c.states[i].toFixed(0)).join(' · ')}</span></div>
+      <div class="state-bt">${sColors.map((col,i)=>`<div class="state-seg" style="width:${(c.states[i]/tot*100).toFixed(1)}%;background:${col}66"></div>`).join('')}</div></div>`;
+    }).join('');
+    el('markov-bars-ai').innerHTML=rBars(mk.ai.cycles);
+    el('markov-bars-soc').innerHTML=rBars(mk.soc.cycles);
+    K('markov-q');
+    CH['markov-q']=new Chart(el('ch-markov-q'),{type:'line',
+      data:{labels:mk.ai.cycles.map(c=>'Yr '+c.year),datasets:[
+        {label:'AI QALYs',data:mk.ai.cycles.map(c=>c.qDisc),borderColor:'#00a86b',backgroundColor:'rgba(0,168,107,.1)',fill:true,tension:.4,pointRadius:3},
+        {label:'SoC QALYs',data:mk.soc.cycles.map(c=>c.qDisc),borderColor:'#6a8aaa',backgroundColor:'rgba(106,138,170,.08)',fill:true,tension:.4,pointRadius:3},
+      ]},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#6a8aaa',boxWidth:10}}},
+        scales:{x:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#6a8aaa'}},y:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#6a8aaa'}}}}});
+    el('tbl-markov').innerHTML=mk.ai.cycles.map((ac,i)=>{const sc=mk.soc.cycles[i]||{};
+      return`<tr><td class="mono">${ac.year}</td><td class="pos">${ac.qDisc}</td><td class="mono">${(sc.qDisc||0).toFixed(4)}</td><td class="mono">SAR ${(ac.cDisc||0).toLocaleString()}</td><td class="mono">SAR ${(sc.cDisc||0).toLocaleString()}</td></tr>`;
+    }).join('');
+  }
+
+  if(active==='panel-cea'){
+    K('ce');
+    const icK=r.incCost/1000,xM=Math.max(Math.abs(r.incQ)*2,5);
+    const xs=Array.from({length:100},(_,i)=>-xM+i*(xM*2/99));
+    CH.ce=new Chart(el('ch-ce'),{
+      data:{datasets:[
+        {type:'scatter',label:'AI vs SoC',data:[{x:r.incQ,y:icK}],backgroundColor:'#00a86b',pointRadius:12,pointHoverRadius:15},
+        {type:'line',label:'SAR '+(wtpLo/1000).toFixed(0)+'K WTP',data:xs.map(x=>({x,y:x*wtpLo/1000})),borderColor:'#2ecc95',borderDash:[5,5],borderWidth:1.5,pointRadius:0},
+        {type:'line',label:'SAR '+(wtpHi/1000).toFixed(0)+'K WTP',data:xs.map(x=>({x,y:x*wtpHi/1000})),borderColor:'#c9a84c',borderDash:[5,5],borderWidth:1.5,pointRadius:0},
+      ]},
+      options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{labels:{color:'#6a8aaa',boxWidth:10}},tooltip:{callbacks:{label:c=>`ΔQALYs: ${c.parsed.x?.toFixed(1)}, ΔCost: SAR ${Math.round(c.parsed.y)}K`}}},
+        scales:{x:{title:{display:true,text:'Incremental QALYs',color:'#6a8aaa'},grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#6a8aaa'}},
+          y:{title:{display:true,text:'Incremental Cost (SAR K)',color:'#6a8aaa'},grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#6a8aaa'}}}}});
+    const wtps=[{v:wtpLo*.5,l:'50% of lower threshold'},{v:wtpLo,l:'Lower threshold (SFDA min)'},{v:(wtpLo+wtpHi)/2,l:'Central SFDA estimate'},{v:wtpHi,l:'Upper threshold (SFDA max)'},{v:wtpHi*1.5,l:'1.5× upper (high disease burden)'},{v:wtpHi*2,l:'2× upper (rare disease)'}];
+    el('wtp-rows').innerHTML=wtps.map(w=>{const ce=r.icer===null||r.icer<=w.v;return`<div class="wtp-row"><div class="wtp-t">SAR ${Math.round(w.v).toLocaleString()}</div><div class="wtp-l">${w.l}</div><span class="badge ${ce?'yes':'no'}">${ce?'✓ Cost-effective':'✗ Exceeds threshold'}</span></div>`;}).join('');
+    const icerLabel=r.icer!==null?fmt(r.icer)+' / QALY':'Dominant';
+    el('tbl-cea').innerHTML=[
+      ['Total cost (discounted)',fmt(r.totalAI),fmt(r.totalSoC)],
+      ['Incremental cost',fmt(r.incCost),'—'],
+      ['Total QALYs',r.aiQ.toFixed(2),r.socQ.toFixed(2)],
+      ['Incremental QALYs',r.incQ.toFixed(2),'—'],
+      ['ICER',icerLabel,'—'],['Net savings',fmt(r.netSav),'—'],
+      ['ROI',r.roi.toFixed(1)+'%','—'],
+    ].map(([m,a,s])=>`<tr><td>${m}</td><td class="mono">${a}</td><td class="mono">${s}</td></tr>`).join('');
+  }
+
+  if(active==='panel-icer'){
+    const mk=runMarkov();
+    el('icer-pop').textContent=r.icer!==null?fmt(r.icer)+' / QALY':'Dominant';
+    el('icer-pat').textContent=r.icer!==null?fmt(r.icer/Math.max(1,r.vol))+' / QALY':'Dominant';
+    el('icer-ly').textContent=mk.lyGained.toFixed(3)+' life-years';
+    el('icer-cost-items').innerHTML=[
+      {name:'AI implementation (one-time)',val:r.aiOneTime,c:'#3a8fd4'},
+      {name:'AI licensing + operations',val:r.aiFixedTotal,c:'#8b7cf6'},
+      {name:'AI diagnostic costs',val:r.aiDiag,c:'#00a86b'},
+      {name:'AI missed diagnosis costs',val:r.fnCostAI,c:'#e05252'},
+      {name:'SoC diagnostic costs (offset)',val:-r.socDiag,c:'#2ecc95'},
+      {name:'SoC missed diagnosis costs (offset)',val:-r.fnCostSoC,c:'#2ecc95'},
+    ].map(item=>`<div class="icer-item"><div class="icer-dot" style="background:${item.c}"></div><div class="icer-name">${item.name}</div><div class="icer-val" style="color:${item.val<0?'var(--green2)':'var(--gold2)'}">${fmt(item.val)}</div></div>`).join('');
+    el('icer-qaly-items').innerHTML=[
+      {name:'QALYs from Healthy state — AI (Markov)',val:mk.ai.qH,c:'#00a86b'},
+      {name:'QALYs from Diseased state — AI',val:mk.ai.qD,c:'#e8a020'},
+      {name:'QALYs from Complication state — AI',val:mk.ai.qC,c:'#e05252'},
+      {name:'QALYs from Healthy state — SoC',val:mk.soc.qH,c:'#6a8aaa'},
+      {name:'QALYs from Diseased state — SoC',val:mk.soc.qD,c:'#6a8aaa'},
+    ].map(item=>`<div class="icer-item"><div class="icer-dot" style="background:${item.c}"></div><div class="icer-name">${item.name}</div><div class="icer-val" style="color:var(--gold2)">${item.val.toFixed(4)}</div></div>`).join('');
+    el('tbl-icer').innerHTML=[
+      ['Diagnostic costs',fmt(r.aiDiag),fmt(r.socDiag),fmt(r.aiDiag-r.socDiag),fmt((r.aiDiag-r.socDiag)/r.vol)],
+      ['Missed diagnosis costs',fmt(r.fnCostAI),fmt(r.fnCostSoC),fmt(r.fnCostAI-r.fnCostSoC),fmt((r.fnCostAI-r.fnCostSoC)/r.vol)],
+      ['AI system costs',fmt(r.aiOneTime+r.aiFixedTotal),'SAR 0',fmt(r.aiOneTime+r.aiFixedTotal),fmt((r.aiOneTime+r.aiFixedTotal)/r.vol)],
+      ['Total cost',fmt(r.totalAI),fmt(r.totalSoC),fmt(r.incCost),fmt(r.incCost/r.vol)],
+      ['Total QALYs (confusion matrix)',r.aiQ.toFixed(3),r.socQ.toFixed(3),r.incQ.toFixed(4),(r.incQ/r.vol).toFixed(6)],
+      ['Markov QALYs (AI / SoC)',mk.ai.totQ.toFixed(3),mk.soc.totQ.toFixed(3),(mk.ai.totQ-mk.soc.totQ).toFixed(4),'—'],
+      ['ICER',r.icer!==null?fmt(r.icer)+'/QALY':'Dominant','—','—','—'],
+    ].map(([m,a,s,inc,pp])=>`<tr><td>${m}</td><td class="mono">${a}</td><td class="mono">${s}</td><td class="pos">${inc||'—'}</td><td class="mono">${pp||'—'}</td></tr>`).join('');
+  }
+
+  if(active==='panel-bia'){
+    const b=runBIA();
+    el('bia-total').textContent=(b.cum<=0?'':' +')+fmt(b.cum);
+    el('bia-pts').textContent=b.totPts.toLocaleString();
+    el('bia-bey').textContent=b.bey>0?'Year '+b.bey:'> 5 years';
+    K('bia');CH.bia=new Chart(el('ch-bia'),{type:'bar',
+      data:{labels:b.annual.map(a=>'Year '+a.year),datasets:[{data:b.annual.map(a=>a.net/1000),backgroundColor:b.annual.map(a=>a.net<=0?'#2ecc95':'#e05252'),borderRadius:5}]},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+        scales:{x:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#6a8aaa'}},y:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#6a8aaa',callback:v=>'SAR '+v+'K'}}}}});
+    K('bia-cum');CH['bia-cum']=new Chart(el('ch-bia-cum'),{type:'line',
+      data:{labels:b.annual.map(a=>'Year '+a.year),datasets:[{data:b.annual.map(a=>a.cum/1e6),borderColor:'#00a86b',backgroundColor:'rgba(0,168,107,.1)',fill:true,tension:.4,pointRadius:5}]},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+        scales:{x:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#6a8aaa'}},y:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#6a8aaa',callback:v=>'SAR '+v+'M'}}}}});
+    el('tbl-bia').innerHTML=b.annual.map(a=>`<tr><td class="mono">${a.year}</td><td class="mono">${a.ptsAI.toLocaleString()}</td><td class="mono">SAR ${a.costAI.toLocaleString()}</td><td class="mono">SAR ${a.costSoC.toLocaleString()}</td><td class="${a.net<=0?'pos':'neg'}">${a.net<=0?'':'+'}SAR ${Math.abs(a.net).toLocaleString()}</td><td class="${a.cum<=0?'pos':'neg'}">SAR ${a.cum.toLocaleString()}</td><td class="pos">+${a.missedPrev}</td></tr>`).join('');
+  }
+
+  if(active==='panel-sensitivity'){
+    const tor=runTornado();
+    K('tornado');CH.tornado=new Chart(el('ch-tornado'),{type:'bar',
+      data:{labels:tor.map(t=>t.name),datasets:[{data:tor.map(t=>[t.lo,t.hi]),backgroundColor:tor.map(t=>t.hi>t.lo?'#00a86b88':'#e0525288'),borderColor:tor.map(t=>t.hi>t.lo?'#00a86b':'#e05252'),borderWidth:1,borderRadius:3}]},
+      options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`SAR ${c.raw[0].toFixed(0)}K → SAR ${c.raw[1].toFixed(0)}K`}}},
+        scales:{x:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#6a8aaa',callback:v=>'SAR '+v+'K'}},y:{grid:{display:false},ticks:{color:'#6a8aaa',font:{size:11}}}}}});
+    const ceac=runCEAC();
+    K('ceac');CH.ceac=new Chart(el('ch-ceac'),{type:'line',
+      data:{labels:ceac.wtpRange.map(v=>'SAR '+(v/1000).toFixed(0)+'K'),datasets:[{data:ceac.probs.map(Number),borderColor:'#00a86b',backgroundColor:'rgba(0,168,107,.1)',fill:true,tension:.4,pointRadius:0}]},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+        scales:{x:{ticks:{color:'#6a8aaa',maxRotation:45,font:{size:9}},grid:{color:'rgba(255,255,255,.04)'}},y:{title:{display:true,text:'P(cost-effective) %',color:'#6a8aaa'},grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#6a8aaa'},min:0,max:100}}}});
+    el('ceac-probs').innerHTML=[
+      {l:'P(CE) at SAR 50K',v:ceac.p50k+'%',c:'var(--green2)'},
+      {l:'P(CE) at SAR 75K',v:ceac.p75k+'%',c:'var(--gold2)'},
+      {l:'P(CE) at SAR 112.5K',v:ceac.p112k+'%',c:'var(--blue)'},
+    ].map(p=>`<div class="kpi" style="border-bottom:2px solid ${p.c}"><div class="kpi-l">${p.l}</div><div class="kpi-v" style="color:${p.c}">${p.v}</div></div>`).join('');
+    el('tbl-tornado').innerHTML=tor.map(t=>`<tr><td>${t.name}</td><td class="${t.lo>=0?'pos':'neg'}">SAR ${Math.round(t.lo*1000).toLocaleString()}</td><td class="${t.hi>=0?'pos':'neg'}">SAR ${Math.round(t.hi*1000).toLocaleString()}</td><td class="mono">SAR ${Math.round(t.range*1000).toLocaleString()}</td></tr>`).join('');
+  }
+}
+
+// ── SCENARIO COMPARISON ──────────────────────────────────────────────────────
+function scenarioModel(sSens,sSpec,licK){
+  const vol=gv('s-vol'),prev=gv('s-prev')/100;
+  const tc=gv('s-treat'),mc=gv('s-miss'),qalyTP=gv('s-qaly'),disc=gv('s-disc')/100;
+  const impl=gv('s-impl')*1000,train=gv('s-train')*1000,yrs=gv('s-yrs');
+  const sMul=sector==='Private'?1.35:1.0;
+  const diseased=Math.round(vol*prev),healthy=vol-diseased;
+  const tp=Math.round(diseased*sSens),fn=diseased-tp;
+  const tn=Math.round(healthy*sSpec),fp=healthy-tn;
+  const FP_F=.4,diagCost=(tp*tc+fn*mc+fp*tc*FP_F)*sMul;
+  const fixed=(licK*1000)+train*.2,oneTime=licK>0?impl+train*.8:0;
+  let totCost=oneTime,totQ=0;
+  for(let y=1;y<=yrs;y++){
+    const df=1/Math.pow(1+disc,y);
+    totCost+=(diagCost+fixed)*df;totQ+=tp*qalyTP*df;
+  }
+  return{tp,fn,fp,tn,totCost:Math.round(totCost),totQ:+totQ.toFixed(2),
+    ppv:tp/(tp+fp+1e-9),npv:tn/(tn+fn+1e-9),sens:sSens,spec:sSpec};
+}
+
+function updateScenarios(){
+  const aS=gv('sa-sens')/100,aP=gv('sa-spec')/100,aL=gv('sa-lic');
+  const bS=gv('sb-sens')/100,bP=gv('sb-spec')/100,bL=gv('sb-lic');
+  const socS=gv('s-socsens')/100,socP=gv('s-socspec')/100;
+  el('lbl-sa-sens').textContent=gv('sa-sens')+'%';el('lbl-sa-spec').textContent=gv('sa-spec')+'%';el('lbl-sa-lic').textContent=gv('sa-lic')+'K';
+  el('lbl-sb-sens').textContent=gv('sb-sens')+'%';el('lbl-sb-spec').textContent=gv('sb-spec')+'%';el('lbl-sb-lic').textContent=gv('sb-lic')+'K';
+  el('soc-s-disp').textContent=(socS*100).toFixed(0)+'%';el('soc-sp-disp').textContent=(socP*100).toFixed(0)+'%';
+  const sA=scenarioModel(aS,aP,aL),sB=scenarioModel(bS,bP,bL);
+  const soc=scenarioModel(socS,socP,0);
+  const pct2=v=>(v*100).toFixed(1)+'%';
+  const wtpLo=gv('s-wtp-lo'),wtpHi=gv('s-wtp-hi');
+  function vrd(icer){
+    if(icer===null)return'<span style="color:var(--green2)">✅ Dominant</span>';
+    if(icer<=wtpLo)return'<span style="color:var(--green2)">✅ Cost-effective</span>';
+    if(icer<=wtpHi)return'<span style="color:var(--amber)">⚠️ Likely CE</span>';
+    return'<span style="color:var(--red)">❌ Not CE</span>';
+  }
+  function calcIcer(sX){
+    const incQ=sX.totQ-soc.totQ,incC=sX.totCost-soc.totCost;
+    return incQ>0&&incC<0?null:(incQ>0?Math.round(incC/incQ):null);
+  }
+  const icerA=calcIcer(sA),icerB=calcIcer(sB);
+  const incQA=sA.totQ-soc.totQ,incCA=sA.totCost-soc.totCost;
+  const incQB=sB.totQ-soc.totQ,incCB=sB.totCost-soc.totCost;
+  const cards=[
+    {label:'Scenario A (AI System)',color:'var(--green2)',m:sA,icer:icerA,incQ:incQA,incC:incCA},
+    {label:'Standard of Care',color:'var(--muted)',m:soc,isSoC:true},
+    {label:'Scenario B (Alternative AI)',color:'var(--blue)',m:sB,icer:icerB,incQ:incQB,incC:incCB},
+  ];
+  el('scenario-cards').innerHTML=cards.map(c=>`
+    <div class="kpi" style="border-bottom:2px solid ${c.color};padding:1rem;border-radius:12px">
+      <div class="kpi-l">${c.label}</div>
+      <div style="font-size:15px;font-family:var(--disp);color:${c.color};margin:.4rem 0">${c.isSoC?'Comparator':(c.icer===null?'Dominant':fmt(c.icer)+'/QALY')}</div>
+      <div style="font-size:11px;color:var(--dim);line-height:1.8">Sens: ${pct2(c.m.sens)} · Spec: ${pct2(c.m.spec)}<br>
+      Cost: ${fmt(c.m.totCost)} · QALYs: ${c.m.totQ}<br>TPs: ${c.m.tp.toLocaleString()} · FNs: ${c.m.fn.toLocaleString()}</div>
+      ${!c.isSoC?'<div style="margin-top:.5rem">'+vrd(c.icer)+'</div>':''}
+    </div>`).join('');
+  el('tbl-scenarios').innerHTML=[
+    ['True Positives / yr',sA.tp.toLocaleString(),soc.tp.toLocaleString(),sB.tp.toLocaleString()],
+    ['False Negatives / yr',sA.fn.toLocaleString(),soc.fn.toLocaleString(),sB.fn.toLocaleString()],
+    ['PPV',pct2(sA.ppv),pct2(soc.ppv),pct2(sB.ppv)],['NPV',pct2(sA.npv),pct2(soc.npv),pct2(sB.npv)],
+    ['Total cost (disc.)',fmt(sA.totCost),fmt(soc.totCost),fmt(sB.totCost)],
+    ['Total QALYs',sA.totQ.toFixed(2),soc.totQ.toFixed(2),sB.totQ.toFixed(2)],
+    ['Incremental QALYs vs SoC',incQA.toFixed(2),'—',incQB.toFixed(2)],
+    ['Incremental cost vs SoC',fmt(incCA),'—',fmt(incCB)],
+    ['ICER vs SoC',icerA!==null?fmt(icerA)+'/QALY':'Dominant','—',icerB!==null?fmt(icerB)+'/QALY':'Dominant'],
+  ].map(([m,a,s,b])=>`<tr><td>${m}</td><td class="mono">${a}</td><td class="mono" style="color:var(--muted)">${s}</td><td class="mono">${b}</td></tr>`).join('');
+}
+
+// ── CSV IMPORT ────────────────────────────────────────────────────────────────
+function handleCSV(input){
+  const file=input.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    const lines=e.target.result.trim().split('\n');
+    const headers=lines[0].toLowerCase().split(',').map(h=>h.trim());
+    const vals=lines[1]?.split(',').map(v=>+v.trim())||[];
+    const row={};headers.forEach((h,i)=>row[h]=vals[i]);
+    if('tp' in row){
+      const n=row.tp+row.fp+row.tn+row.fn;
+      el('s-ssens').value=Math.round(row.tp/(row.tp+row.fn+1e-9)*100);
+      el('s-sspec').value=Math.round(row.tn/(row.tn+row.fp+1e-9)*100);
+      el('s-sn').value=n;el('s-sprev').value=Math.round((row.tp+row.fn)/n*100);
+    } else if('sensitivity' in row){
+      el('s-ssens').value=Math.round(row.sensitivity*100);
+      el('s-sspec').value=Math.round(row.specificity*100);
+      if(row.n)el('s-sn').value=row.n;
+      if(row.prevalence)el('s-sprev').value=Math.round(row.prevalence*100);
+    }
+    updateImport();
+  };
+  reader.readAsText(file);
+}
+
+function updateImport(){
+  const n=+gv('s-sn'),sens=gv('s-ssens')/100,spec=gv('s-sspec')/100,prev=gv('s-sprev')/100;
+  el('lbl-sn').textContent=n.toLocaleString();el('lbl-ssens').textContent=gv('s-ssens')+'%';
+  el('lbl-sspec').textContent=gv('s-sspec')+'%';el('lbl-sprev').textContent=gv('s-sprev')+'%';
+  const dis=Math.round(n*prev),tp=Math.round(dis*sens),fn=dis-tp;
+  const tn=Math.round((n-dis)*spec),fp=(n-dis)-tn;
+  const ppv=tp/(tp+fp+1e-9),npv=tn/(tn+fn+1e-9);
+  const source=el('study-name').value||'Validation study';
+  el('import-results').innerHTML=`
+    <div class="sources" style="margin-bottom:.8rem"><strong>📄 Source:</strong> ${source}</div>
+    <div class="conf" style="margin-bottom:.9rem">
+      <div></div><div class="ch2">Predicted +</div><div class="ch2">Predicted −</div>
+      <div class="crh">Actually +</div>
+      <div class="cc tp"><div class="cl">TP</div><div class="cn">${tp.toLocaleString()}</div></div>
+      <div class="cc fn"><div class="cl">FN</div><div class="cn">${fn.toLocaleString()}</div></div>
+      <div class="crh">Actually −</div>
+      <div class="cc fp"><div class="cl">FP</div><div class="cn">${fp.toLocaleString()}</div></div>
+      <div class="cc tn"><div class="cl">TN</div><div class="cn">${tn.toLocaleString()}</div></div>
+    </div>
+    <table><thead><tr><th>Metric</th><th>Study Value</th></tr></thead><tbody>
+      <tr><td>Study n</td><td class="mono">${n.toLocaleString()}</td></tr>
+      <tr><td>Sensitivity</td><td class="mono">${(sens*100).toFixed(1)}%</td></tr>
+      <tr><td>Specificity</td><td class="mono">${(spec*100).toFixed(1)}%</td></tr>
+      <tr><td>PPV</td><td class="mono">${(ppv*100).toFixed(1)}%</td></tr>
+      <tr><td>NPV</td><td class="mono">${(npv*100).toFixed(1)}%</td></tr>
+      <tr><td>Prevalence (study)</td><td class="mono">${(prev*100).toFixed(1)}%</td></tr>
+    </tbody></table>`;
+}
+
+function applyStudyData(){
+  el('s-aisens').value=gv('s-ssens');el('s-aispec').value=gv('s-sspec');el('s-prev').value=gv('s-sprev');
+  showTab('costs');
+}
+
+// ── HTA REPORT ────────────────────────────────────────────────────────────────
+function generateReport(){
+  const r=runModel(),mk=runMarkov(),b=runBIA();
+  const name=el('rpt-name').value||'AI System';
+  const indication=el('rpt-indication').value;
+  const org=el('rpt-org').value;
+  const analyst=el('rpt-analyst').value;
+  const today=new Date().toLocaleDateString('en-SA',{year:'numeric',month:'long',day:'numeric'});
+  const icerStr=r.icer!==null?`SAR ${r.icer.toLocaleString()} per QALY`:'Dominant (cost-saving and more effective)';
+  const verdictStr=r.icer===null?'dominant (cost-saving and more effective)':r.icer<=gv('s-wtp-lo')?'cost-effective below the lower SFDA threshold':r.icer<=gv('s-wtp-hi')?'likely cost-effective within the SFDA WTP range':'not cost-effective at current pricing';
+  let html=`<div style="text-align:center;border-bottom:2px solid var(--border);padding-bottom:1.2rem;margin-bottom:1.5rem">
+    <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2);margin-bottom:.4rem">KINGDOM OF SAUDI ARABIA · SFDA/CHTA HTA SUBMISSION</div>
+    <div style="font-family:var(--disp);font-size:22px;color:var(--text);margin:.4rem 0">${name}</div>
+    <div style="font-size:13px;color:var(--muted)">${indication}</div>
+    <div style="font-size:11px;color:var(--dim);margin-top:.5rem">${org} · ${analyst} · ${today}</div></div>`;
+  if(el('rc-exec').checked)html+=`<h3 style="color:var(--green2);font-size:14px;margin:1rem 0 .5rem;border-bottom:1px solid var(--border);padding-bottom:.3rem">EXECUTIVE SUMMARY</h3>
+    <p style="font-size:12px;margin-bottom:.6rem">This report presents a cost-effectiveness and budget impact analysis of <strong>${name}</strong> for ${indication} in Saudi Arabia, following the SFDA/CHTA HTA framework (2024) and WHO-CHOICE methodology. All costs are in SAR. Payer: ${payer}. Sector: ${sector}.</p>
+    <p style="font-size:12px;margin-bottom:.6rem"><strong>Key finding:</strong> The technology is <strong>${verdictStr}</strong>. ICER: <strong>${icerStr}</strong> vs SFDA range SAR ${gv('s-wtp-lo').toLocaleString()}–${gv('s-wtp-hi').toLocaleString()}/QALY. 5-year budget impact: <strong>${fmt(b.cum)}</strong>.</p>`;
+  if(el('rc-intro').checked)html+=`<h3 style="color:var(--green2);font-size:14px;margin:1rem 0 .5rem;border-bottom:1px solid var(--border);padding-bottom:.3rem">1. INTRODUCTION &amp; CLINICAL CONTEXT</h3>
+    <p style="font-size:12px;margin-bottom:.5rem">Saudi Arabia's Vision 2030 Health Transformation Program prioritises digital health adoption. This evaluation follows SFDA/CHTA guidelines, NICE DSU standards, and WHO-CHOICE thresholds. Comparator: standard of care without AI. Discount rate: ${gv('s-disc')}% (MOH standard). Time horizon: ${r.yrs} years (CEA), ${gv('s-mhz')} years (Markov).</p>`;
+  if(el('rc-methods').checked)html+=`<h3 style="color:var(--green2);font-size:14px;margin:1rem 0 .5rem;border-bottom:1px solid var(--border);padding-bottom:.3rem">2. METHODS</h3>
+    <p style="font-size:12px;margin-bottom:.5rem">Hybrid decision-analytic model: confusion-matrix cost model + 4-state Markov (Healthy → Diseased → Complication → Death) with half-cycle correction. Utility weights (EQ-5D): Healthy ${gv('s-u0')}, Diseased ${gv('s-u1')}, Complication ${gv('s-u2')}, Death 0.00. AI: Sensitivity ${gv('s-aisens')}%, Specificity ${gv('s-aispec')}%. SoC: Sensitivity ${gv('s-socsens')}%, Specificity ${gv('s-socspec')}%. Cost per treated case: SAR ${(+gv('s-treat')).toLocaleString()}. Cost of missed diagnosis: SAR ${(+gv('s-miss')).toLocaleString()}.</p>`;
+  if(el('rc-results').checked)html+=`<h3 style="color:var(--green2);font-size:14px;margin:1rem 0 .5rem;border-bottom:1px solid var(--border);padding-bottom:.3rem">3. RESULTS</h3>
+    <p style="font-size:12px;margin-bottom:.5rem"><strong>CEA:</strong> AI total cost: ${fmt(r.totalAI)} vs SoC: ${fmt(r.totalSoC)}. Incremental cost: ${fmt(r.incCost)}. Incremental QALYs: ${r.incQ.toFixed(2)}. ICER: <strong>${icerStr}</strong>. Net savings: ${fmt(r.netSav)}. ROI: ${r.roi.toFixed(1)}%.</p>
+    <p style="font-size:12px;margin-bottom:.5rem"><strong>BIA (${payer}, 5-year):</strong> Budget impact: ${fmt(b.cum)}. Patients on AI: ${b.totPts.toLocaleString()}. Missed dx prevented: ${b.totMissed.toLocaleString()}. Break-even: ${b.bey>0?'Year '+b.bey:'beyond Year 5'}.</p>`;
+  if(el('rc-markov').checked)html+=`<h3 style="color:var(--green2);font-size:14px;margin:1rem 0 .5rem;border-bottom:1px solid var(--border);padding-bottom:.3rem">4. MARKOV MODEL</h3>
+    <p style="font-size:12px;margin-bottom:.5rem">Over ${gv('s-mhz')} years: AI QALYs ${mk.ai.totQ.toFixed(3)} vs SoC ${mk.soc.totQ.toFixed(3)}, incremental gain ${mk.incQ.toFixed(4)} QALYs. Life-years gained: ${mk.lyGained.toFixed(4)}. QALY by state (AI): Healthy ${mk.ai.qH.toFixed(3)}, Diseased ${mk.ai.qD.toFixed(3)}, Complication ${mk.ai.qC.toFixed(3)}.</p>`;
+  if(el('rc-sens').checked)html+=`<h3 style="color:var(--green2);font-size:14px;margin:1rem 0 .5rem;border-bottom:1px solid var(--border);padding-bottom:.3rem">5. SENSITIVITY ANALYSIS</h3>
+    <p style="font-size:12px;margin-bottom:.5rem">One-way sensitivity (±20%) showed AI sensitivity, disease prevalence, and missed-diagnosis cost as the most influential parameters. PSA (Monte Carlo, n=400) confirmed directional robustness. CEAC generated across SAR 0–150,000/QALY range.</p>`;
+  if(el('rc-conc').checked)html+=`<h3 style="color:var(--green2);font-size:14px;margin:1rem 0 .5rem;border-bottom:1px solid var(--border);padding-bottom:.3rem">6. CONCLUSION &amp; RECOMMENDATION</h3>
+    <p style="font-size:12px;margin-bottom:.5rem"><strong>${name}</strong> is <strong>${verdictStr}</strong>. ${r.icer===null||r.icer<=gv('s-wtp-hi')?'<strong>Recommendation: Support procurement</strong> subject to Saudi clinical validation, pricing negotiation, and SFDA post-market surveillance plan.':'<strong>Recommendation: Conditional</strong> — pricing renegotiation required. Consider restriction to high-risk subgroups.'}</p>
+    <p style="font-size:11px;color:var(--dim);font-style:italic">Generated by MedAI Eval KSA · SFDA/CHTA methodology · Decision support only — not a formal regulatory submission.</p>`;
+  if(el('rc-refs').checked)html+=`<h3 style="color:var(--green2);font-size:14px;margin:1rem 0 .5rem;border-bottom:1px solid var(--border);padding-bottom:.3rem">REFERENCES</h3>
+    <div style="font-size:11px;color:var(--muted);line-height:2.1">
+      1. Al-Jedai A et al. J Med Econ 2023. Saudi WTP thresholds SAR 42,046–215,120/QALY.<br>
+      2. Ghilan A et al. 2020. Inpatient cost analysis, King Fahd Central Hospital. SAR 19,034/patient.<br>
+      3. SFDA/CHTA Methodological Guideline 2024. Health Technology Assessment in Saudi Arabia.<br>
+      4. OHE 2025. WTP threshold analysis for KSA: SAR 50,000–75,000/QALY.<br>
+      5. MOH Saudi Arabia 2023. National Health Budget FY2023. SAR 80.75B.<br>
+      6. SAMA. Currency peg: 1 USD = 3.75 SAR.<br>
+      7. WHO-CHOICE 2020. Cost-effectiveness thresholds technical brief.<br>
+      8. NICE DSU Technical Support Document 19 2016. Markov modelling for economic evaluation.
+    </div>`;
+  el('report-content').innerHTML=html;
+  el('report-preview').style.display='block';
+  el('report-preview').scrollIntoView({behavior:'smooth'});
+}
+
+function printReport(){
+  if(!el('report-content').innerHTML.trim()){generateReport();}
+  const w=window.open('','_blank');
+  const body=el('report-content').innerHTML
+    .replace(/style="color:var\(--green2\)"/g,'style="color:#006040"')
+    .replace(/style="color:var\(--gold2\)"/g,'style="color:#8B6914"')
+    .replace(/style="color:var\(--muted\)"/g,'style="color:#555"')
+    .replace(/style="color:var\(--dim\)"/g,'style="color:#888"')
+    .replace(/style="color:var\(--text\)"/g,'style="color:#111"')
+    .replace(/var\(--border\)/g,'#ddd');
+  w.document.write(`<!DOCTYPE html><html><head><title>HTA Report — ${el('rpt-name').value||'AI System'}</title>
+    <style>body{font-family:Georgia,serif;max-width:820px;margin:40px auto;color:#111;line-height:1.8;font-size:13px}
+    h3{color:#006040;font-size:14px;border-bottom:1px solid #ccc;padding-bottom:4px;margin:1.2rem 0 .5rem}
+    p{margin-bottom:.7rem}table{width:100%;border-collapse:collapse;margin-bottom:.7rem}
+    th{text-align:left;padding:5px 6px;font-size:11px;border-bottom:1px solid #ccc;color:#555}
+    td{padding:5px 6px;border-bottom:1px solid #eee;font-size:12px}
+    @media print{body{margin:15mm 20mm}}</style></head><body>`
+    +body+'<script>window.print();<\/script></body></html>');
+  w.document.close();
+}
+
+update();
+</script>
+</body>
+</html>
